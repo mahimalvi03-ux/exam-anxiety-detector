@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StressLens AI — Exam Anxiety Detector</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🧠</span>
+        <span class="logo-text">StressLens AI</span>
+      </div>
+      <p class="tagline">AI-Powered Exam Anxiety Detection System</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div id="connectionStatus" class="connection-status">🔄 Connecting to AI model...</div>
+
+    <section class="hero">
+      <h1>How anxious are you about your exams?</h1>
+      <p>Fill in the form below honestly. Our AI will analyze your responses and provide personalized guidance.</p>
+    </section>
+
+    <section class="card form-card">
+      <h2 class="section-title">📝 Self-Assessment Form</h2>
+
+      <div class="form-group">
+        <label for="text_response">How do you feel about your upcoming exams? <span class="required">*</span></label>
+        <textarea id="text_response" rows="4"
+          placeholder="E.g., I feel extremely stressed and cannot sleep properly..."></textarea>
+        <span class="helper">Be honest — this is not stored anywhere</span>
+      </div>
+
+      <h3 class="sub-title">📊 Physiological & Lifestyle Metrics</h3>
+      <div class="input-grid">
+        <div class="form-group">
+          <label for="heart_rate">❤️ Resting Heart Rate (bpm)</label>
+          <input type="number" id="heart_rate" min="40" max="150" placeholder="e.g., 85"/>
+        </div>
+        <div class="form-group">
+          <label for="sleep_hours">😴 Average Sleep (hours/night)</label>
+          <input type="number" id="sleep_hours" min="0" max="12" step="0.5" placeholder="e.g., 5.5"/>
+        </div>
+        <div class="form-group">
+          <label for="study_hours_per_day">📚 Study Hours per Day</label>
+          <input type="number" id="study_hours_per_day" min="0" max="20" step="0.5" placeholder="e.g., 8"/>
+        </div>
+        <div class="form-group">
+          <label for="days_since_last_break">🗓️ Days Since Last Full Break</label>
+          <input type="number" id="days_since_last_break" min="0" max="60" placeholder="e.g., 7"/>
+        </div>
+        <div class="form-group">
+          <label for="social_interactions_per_week">🤝 Social Interactions / Week</label>
+          <input type="number" id="social_interactions_per_week" min="0" max="30" placeholder="e.g., 3"/>
+        </div>
+        <div class="form-group">
+          <label for="water_intake_liters">💧 Water Intake (liters/day)</label>
+          <input type="number" id="water_intake_liters" min="0" max="6" step="0.1" placeholder="e.g., 1.5"/>
+        </div>
+        <div class="form-group">
+          <label for="exercise_minutes_per_day">🏃 Exercise (minutes/day)</label>
+          <input type="number" id="exercise_minutes_per_day" min="0" max="180" placeholder="e.g., 10"/>
+        </div>
+      </div>
+
+      <button class="btn-analyze" id="analyzeBtn" onclick="analyzeAnxiety()">
+        <span id="btnText">🔍 Analyze My Anxiety Level</span>
+        <span id="btnLoader" class="hidden">⏳ Analyzing...</span>
+      </button>
+    </section>
+
+    <section class="card result-card hidden" id="resultCard">
+      <h2 class="section-title">📊 Your Assessment Results</h2>
+      <div class="result-badge-wrapper">
+        <div class="result-emoji" id="resultEmoji"></div>
+        <div class="result-badge" id="resultBadge"></div>
+        <div class="result-confidence" id="resultConfidence"></div>
+      </div>
+      <div class="prob-section">
+        <h3>Probability Distribution</h3>
+        <div class="prob-bars" id="probBars"></div>
+      </div>
+      <div class="recommendation" id="recommendationBox">
+        <h3 id="recMessage"></h3>
+        <ul id="tipsList"></ul>
+      </div>
+      <button class="btn-reset" onclick="resetForm()">🔄 Take Assessment Again</button>
+    </section>
+
+    <section class="info-grid">
+      <div class="info-card"><div class="info-icon">🔒</div><h4>100% Private</h4><p>Never stored or shared</p></div>
+      <div class="info-card"><div class="info-icon">🤖</div><h4>AI-Powered</h4><p>91%+ accuracy Random Forest</p></div>
+      <div class="info-card"><div class="info-icon">💡</div><h4>Actionable</h4><p>Personalized tips per level</p></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>StressLens AI — B.Tech Final Year Project | Python · Scikit-learn · Flask</p>
+    <p>⚠️ Educational purposes only. Not a substitute for professional mental health advice.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
