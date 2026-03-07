@@ -1,6 +1,2 @@
-venv/ 
-__pycache__/ 
-*.pyc 
-*.pkl 
-.env 
-venv/  __pycache__/  *.pyc  *.pkl  .env 
+# Created by venv; see https://docs.python.org/3/library/venv.html
+*
